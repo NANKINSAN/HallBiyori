@@ -280,8 +280,24 @@ class PlayPhase(str, Enum):
     SPINNING = "SPINNING"
     REACH_NORMAL = "REACH_NORMAL"
     REACH_SP = "REACH_SP"
+    REVIVAL_WAIT = "REVIVAL_WAIT"
+    BLACKOUT_DARK = "BLACKOUT_DARK"
+    BLACKOUT_FLASH = "BLACKOUT_FLASH"
     JACKPOT = "JACKPOT"
     RUSH_SPIN = "RUSH_SPIN"
+
+
+def calculate_gase_sakibare_prob(
+    jackpot_prob: float,
+    hit_rate: float = config.SAKIBARE_HIT_RATE,
+    trust_rate: float = config.SAKIBARE_TRUST_RATE,
+) -> float:
+    """大当たり確率からハズレ時のガセ先バレ率を逆算し、先バレ信頼度を trust_rate に合わせる."""
+    if jackpot_prob <= 1.0 or trust_rate <= 0.0 or trust_rate >= 1.0:
+        return 0.0
+    p = 1.0 / jackpot_prob
+    p_gase = (p * hit_rate * (1.0 - trust_rate)) / ((1.0 - p) * trust_rate)
+    return max(0.0, min(1.0, p_gase))
 
 
 @dataclass
@@ -292,6 +308,7 @@ class ReserveBall:
     sakibare: bool
     color: str  # "white" | "blue" | "green" | "red" | "gold"
     reach_type: str  # "none" | "normal" | "sp"
+    blackout_type: str = "none"  # "none" | "sudden" | "revival"
 
 
 class MachinePlaySession:
@@ -330,6 +347,7 @@ class MachinePlaySession:
         self.current_spin: ReserveBall | None = None
         self.reels: list[int] = [7, 7, 7]
         self.target_reels: list[int] = [1, 2, 3]
+        self.fake_miss_reels: list[int] = [1, 2, 1]
         self.reel_stopped: list[bool] = [True, True, True]
 
         # RUSH・出玉状態
@@ -389,46 +407,84 @@ class MachinePlaySession:
         return True
 
     def _roll_reserve(self) -> ReserveBall:
-        """ヘソ入賞時の大当たり乱数・先バレ・保留色・リーチ種別を確定."""
+        """ヘソ入賞時の大当たり乱数・先バレ（信頼度45%逆算）・保留色・リーチ・ブラックアウトを確定."""
         is_hit = self.rng.random() < (1.0 / self.machine.spec.jackpot_prob)
+        blackout_type = "none"
+
         if is_hit:
-            sakibare = self.rng.random() < 0.40
-            r = self.rng.random()
-            if r < 0.25:
-                color = "gold"
-            elif r < 0.62:
-                color = "red"
-            elif r < 0.85:
-                color = "green"
-            elif r < 0.95:
-                color = "blue"
-            else:
-                color = "white"
-            if sakibare and color in ("white", "blue"):
-                color = "red"
-            reach_type = "sp" if (sakibare or color in ("red", "gold") or self.rng.random() < 0.8) else "normal"
-        else:
-            sakibare = self.rng.random() < 0.03
+            sakibare = self.rng.random() < config.SAKIBARE_HIT_RATE
             if sakibare:
-                color = "red" if self.rng.random() < 0.55 else "green"
-                reach_type = "sp"
-            else:
+                # 先バレあり大当たり：高確率で緑〜赤〜金保留＋必ずSPリーチ
                 r = self.rng.random()
-                if r < 0.001:
+                if r < 0.22:
                     color = "gold"
-                elif r < 0.009:
+                elif r < 0.70:
                     color = "red"
-                elif r < 0.05:
+                elif r < 0.92:
                     color = "green"
-                elif r < 0.20:
+                else:
+                    color = "blue"
+                reach_type = "sp"
+                # 10%でSPリーチハズレ後の復活ブラックアウト
+                if self.rng.random() < 0.10:
+                    blackout_type = "revival"
+            else:
+                # 先バレなしサプライズ大当たり（全体20%枠）
+                r = self.rng.random()
+                if r < 0.10:
+                    color = "gold"
+                elif r < 0.25:
+                    color = "red"
+                elif r < 0.55:
+                    color = "green"
+                elif r < 0.80:
                     color = "blue"
                 else:
                     color = "white"
-                if color in ("red", "gold"):
+
+                bo_roll = self.rng.random()
+                if bo_roll < 0.45:
+                    blackout_type = "sudden"
+                    reach_type = "normal"
+                elif bo_roll < 0.60:
+                    blackout_type = "revival"
+                    reach_type = "sp"
+                else:
+                    reach_type = "sp" if self.rng.random() < 0.65 else "normal"
+        else:
+            p_gase = calculate_gase_sakibare_prob(self.machine.spec.jackpot_prob)
+            sakibare = self.rng.random() < p_gase
+            if sakibare:
+                # ガセ先バレ：75%以上で緑〜赤保留＆必ずSPリーチ（メリハリ重視）
+                r = self.rng.random()
+                if r < 0.35:
+                    color = "red"
+                elif r < 0.77:
+                    color = "green"
+                elif r < 0.95:
+                    color = "blue"
+                else:
+                    color = "white"
+                reach_type = "sp"
+            else:
+                # 先バレ非発生ハズレ：赤保留 < 0.1%、SPリーチ < 1% に厳格抑制
+                r = self.rng.random()
+                if r < 0.0005:
+                    color = "red"
+                elif r < 0.0065:
+                    color = "green"
+                elif r < 0.0665:
+                    color = "blue"
+                else:
+                    color = "white"
+
+                if color == "red":
                     reach_type = "sp"
                 elif color == "green":
-                    reach_type = "sp" if self.rng.random() < 0.5 else "normal"
-                elif self.rng.random() < 0.14:
+                    reach_type = "sp" if self.rng.random() < 0.45 else "normal"
+                elif self.rng.random() < 0.003:
+                    reach_type = "sp"
+                elif self.rng.random() < 0.07:
                     reach_type = "normal"
                 else:
                     reach_type = "none"
@@ -438,6 +494,7 @@ class MachinePlaySession:
             sakibare=sakibare,
             color=color,
             reach_type=reach_type,
+            blackout_type=blackout_type,
         )
 
     def update(self, dt: float, speed_multiplier: int = 1) -> list[str]:
@@ -454,8 +511,14 @@ class MachinePlaySession:
         if self.sakibare_flash_timer > 0.0:
             self.sakibare_flash_timer = max(0.0, self.sakibare_flash_timer - dt)
 
-        # 1. 通常時の打ち出し＆玉消費・ヘソ入賞（RUSH中や大当たり中は右打ち自動消化のため通常消費しない）
-        if self.shooting and not self.in_rush and self.phase != PlayPhase.JACKPOT:
+        # 1. 通常時の打ち出し＆玉消費・ヘソ入賞（RUSH中や大当たり・ブラックアウト中は通常消費しない）
+        in_special_phase = self.phase in (
+            PlayPhase.JACKPOT,
+            PlayPhase.BLACKOUT_DARK,
+            PlayPhase.BLACKOUT_FLASH,
+            PlayPhase.REVIVAL_WAIT,
+        )
+        if self.shooting and not self.in_rush and not in_special_phase:
             self._ball_accum += dt * self.BASE_BALLS_PER_SEC * speed
             while self._ball_accum >= 1.0:
                 self._ball_accum -= 1.0
@@ -521,6 +584,9 @@ class MachinePlaySession:
             self.current_hit_enters_rush = self.rng.random() < self.machine.spec.rush_entry_rate
             win_num = self.rng.choice([1, 3, 5, 7, 9]) if self.current_hit_enters_rush else self.rng.choice([2, 4, 6, 8])
             self.target_reels = [win_num, win_num, win_num]
+            # 復活ブラックアウト用の一旦ハズレ図柄（中だけ±1ズレ）
+            fake_mid = ((win_num + self.rng.choice([-1, 1]) - 1) % 9) + 1
+            self.fake_miss_reels = [win_num, fake_mid, win_num]
         elif rb.reach_type != "none":
             rnum = self.rng.randint(1, 9)
             mid = ((rnum + self.rng.choice([-1, 1]) - 1) % 9) + 1
@@ -544,6 +610,16 @@ class MachinePlaySession:
             self.target_reels = [win_num, win_num, win_num]
         else:
             self.target_reels = [2, 5, 8]
+
+    def _enter_blackout(self, events: list[str]) -> None:
+        """ブラックアウト（プチュン）暗転＆無音フェーズへ移行（倍速無効・0.8秒）."""
+        self.phase = PlayPhase.BLACKOUT_DARK
+        self.phase_timer = 0.0
+        self.phase_duration = 0.8
+        self.cutin_text = ""
+        self.sakibare_flash_timer = 0.0
+        self.status_banner = "……プチュン！"
+        events.append("blackout")
 
     def _enter_jackpot(self, speed: int, events: list[str]) -> None:
         self.phase = PlayPhase.JACKPOT
@@ -588,6 +664,10 @@ class MachinePlaySession:
             if progress >= 0.72 and not self.reel_stopped[2]:
                 self.reels[2] = self.target_reels[2]
                 self.reel_stopped[2] = True
+                # 突然ブラックアウト：リーチ開始タイミングでプチュン発動！
+                if self.current_spin.is_hit and self.current_spin.blackout_type == "sudden":
+                    self._enter_blackout(events)
+                    return
                 if self.current_spin.reach_type != "none":
                     events.append("reach")
                     if self.current_spin.reach_type == "sp":
@@ -615,6 +695,16 @@ class MachinePlaySession:
         elif self.phase in (PlayPhase.REACH_NORMAL, PlayPhase.REACH_SP):
             assert self.current_spin is not None
             if progress >= 1.0:
+                if self.current_spin.is_hit and self.current_spin.blackout_type == "revival":
+                    # 復活ブラックアウト：一旦ハズレ図柄で停止し、0.5秒後にプチュン逆転！
+                    self.reels = list(self.fake_miss_reels)
+                    self.reel_stopped = [True, True, True]
+                    self.cutin_text = ""
+                    self.status_banner = "ハズレ…？"
+                    self.phase = PlayPhase.REVIVAL_WAIT
+                    self.phase_timer = 0.0
+                    self.phase_duration = 0.5
+                    return
                 self.reels[1] = self.target_reels[1]
                 self.reel_stopped[1] = True
                 if self.current_spin.is_hit:
@@ -623,6 +713,27 @@ class MachinePlaySession:
                     self.cutin_text = ""
                     self.status_banner = "ハズレ…次回転へ"
                     self.phase = PlayPhase.IDLE
+
+        elif self.phase == PlayPhase.REVIVAL_WAIT:
+            # 実時間0.5秒の溜めの後、復活ブラックアウト発動（倍速無効）
+            if progress >= 1.0:
+                self._enter_blackout(events)
+
+        elif self.phase == PlayPhase.BLACKOUT_DARK:
+            # 暗転＆完全無音 0.8秒（倍速無効） → 閃光＆プレミアム告知へ
+            if progress >= 1.0:
+                self.phase = PlayPhase.BLACKOUT_FLASH
+                self.phase_timer = 0.0
+                self.phase_duration = 0.8
+                self.reels = list(self.target_reels)
+                self.reel_stopped = [True, True, True]
+                self.status_banner = "★ BLACKOUT!! 大当たり確定！！ ★"
+                events.append("blackout_flash")
+
+        elif self.phase == PlayPhase.BLACKOUT_FLASH:
+            # 閃光＆プレミアム告知 0.8秒（倍速無効） → 通常の大当たり（ファンファーレ→RUSH）へ
+            if progress >= 1.0:
+                self._enter_jackpot(speed, events)
 
         elif self.phase == PlayPhase.JACKPOT:
             # 出玉を高速加算

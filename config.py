@@ -76,10 +76,12 @@ SPEED_MINUTES_PER_SEC = {
 }
 VALID_SPEEDS = (1, 2, 4)
 
-# 簡易遊技パートの発射速度・SEクールダウン
+# 簡易遊技パートの発射速度・SEクールダウン・先バレ信頼度設計
 PLAY_BASE_BALLS_PER_SEC = 7.5  # 1x時の発射速度（従来の1.5発/秒から5倍・発射間隔1/5）
 PLAY_SHOT_SE_COOLDOWN = 0.09   # 打ち出しSEの最小再生間隔（秒）
 PLAY_HESO_SE_COOLDOWN = 0.12   # ヘソ入賞SEの最小再生間隔（秒）
+SAKIBARE_HIT_RATE = 0.80       # 大当たり時の先バレ占有率（80%、残り20%はサプライズ枠）
+SAKIBARE_TRUST_RATE = 0.45     # 先バレ発生時の目標大当たり信頼度（全機種共通 45%）
 
 # 特殊景品レート（円）
 PRIZE_LARGE_YEN = 5000

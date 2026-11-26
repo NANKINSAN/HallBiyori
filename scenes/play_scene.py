@@ -276,6 +276,9 @@ class PlayScene:
                     self._shot_se_cooldown = config.PLAY_SHOT_SE_COOLDOWN
             elif ev == "reach":
                 self.sound.play_reach()
+            elif ev == "blackout":
+                # ブラックアウト（プチュン）：BGM完全停止＋ch2電源断下降SE
+                self.sound.play_blackout()
             elif ev == "jackpot":
                 # 大当たり確定時：BGM一時停止→ch2ファンファーレ→終了後にRUSH/通常BGMへ移行
                 next_bgm = (
@@ -293,7 +296,13 @@ class PlayScene:
         # 通常大当たり終了後に通常モードへ戻った場合もBGMをbgm_play_normalへ戻す
         if (
             not self.session.in_rush
-            and self.session.phase != PlayPhase.JACKPOT
+            and self.session.phase
+            not in (
+                PlayPhase.JACKPOT,
+                PlayPhase.BLACKOUT_DARK,
+                PlayPhase.BLACKOUT_FLASH,
+                PlayPhase.REVIVAL_WAIT,
+            )
             and self.sound.current_bgm == "bgm_play_rush"
         ):
             self.sound.play_bgm("bgm_play_normal")
@@ -528,6 +537,57 @@ class PlayScene:
         lx, ly, lw, lh = 114, 44, 232, 140
         phase = self.session.phase
 
+        # ブラックアウト暗転＆閃光プレミアム演出（専用描画）
+        if phase == PlayPhase.BLACKOUT_DARK:
+            pyxel.rect(lx, ly, lw, lh, config.COL_BLACK)
+            pyxel.rectb(lx, ly, lw, lh, config.COL_DARK_GRAY)
+            # 突入直後の極一瞬だけ電源断の白い横線（プチュン表現）
+            if self.session.phase_timer < 0.08:
+                cy = ly + lh // 2
+                pyxel.line(lx + 12, cy, lx + lw - 12, cy, config.COL_WHITE)
+            self._draw_reserves_bar()
+            return
+
+        if phase == PlayPhase.BLACKOUT_FLASH:
+            pyxel.rect(lx, ly, lw, lh, config.COL_BLACK)
+            cy = ly + lh // 2
+            t = self.session.phase_timer
+            if t < 0.28:
+                # 中央に横一閃の白い光条フラッシュ
+                ratio = t / 0.28
+                half_w = int((lw // 2 - 4) * min(1.0, ratio * 1.6))
+                beam_h = max(2, int((1.0 - ratio) * 14))
+                cx = lx + lw // 2
+                pyxel.rect(cx - half_w, cy - beam_h // 2, half_w * 2, beam_h, config.COL_WHITE)
+                pyxel.line(lx + 2, cy, lx + lw - 3, cy, config.COL_YELLOW)
+            else:
+                # レインボー点滅枠＋プレミアム告知
+                rainbow = (
+                    config.COL_RED,
+                    config.COL_ORANGE,
+                    config.COL_YELLOW,
+                    config.COL_GREEN,
+                    config.COL_CYAN,
+                    config.COL_PINK,
+                )
+                border_col = rainbow[(pyxel.frame_count // 2) % len(rainbow)]
+                pyxel.rectb(lx - 2, ly - 2, lw + 4, lh + 4, border_col)
+                pyxel.rectb(lx - 1, ly - 1, lw + 2, lh + 2, config.COL_WHITE)
+                pyxel.line(lx + 8, cy - 26, lx + lw - 9, cy - 26, config.COL_YELLOW)
+                pyxel.line(lx + 8, cy + 26, lx + lw - 9, cy + 26, config.COL_YELLOW)
+
+                sub = "B L A C K O U T ! !"
+                sw = self.font.measure_width(sub)
+                self.font.draw_text(lx + (lw - sw) // 2, cy - 18, sub, config.COL_CYAN, config.COL_NAVY)
+
+                main_txt = "★ 大 当 た り ★"
+                mw = self.font.measure_width(main_txt)
+                txt_col = config.COL_YELLOW if (pyxel.frame_count // 3) % 2 == 0 else config.COL_WHITE
+                self.font.draw_text(lx + (lw - mw) // 2, cy + 2, main_txt, txt_col, config.COL_RED)
+
+            self._draw_reserves_bar()
+            return
+
         # 液晶背景色
         if self.session.in_rush or phase == PlayPhase.RUSH_SPIN:
             bg_col = config.COL_RED if (pyxel.frame_count // 10) % 2 == 0 else config.COL_ORANGE
@@ -589,6 +649,10 @@ class PlayScene:
             self.font.draw_text(lx + (lw - tw) // 2, ly + lh - 20, msg, config.COL_BLACK)
 
         # 下部：保留玉4個 (y: 188..216)
+        self._draw_reserves_bar()
+
+    def _draw_reserves_bar(self) -> None:
+        """液晶下部の保留玉4個エリアを描画する."""
         pyxel.rect(114, 188, 232, 28, config.COL_BLACK)
         pyxel.rectb(114, 188, 232, 28, config.COL_DARK_GRAY)
         self.font.draw_text(122, 197, "保留:", config.COL_LIGHT_GRAY)

@@ -66,6 +66,7 @@ class SoundManager:
     SFX_CLICK = 8             # ch 3
     SFX_MEMO_UNLOCK = 9       # ch 2
     SFX_CLOSING_JINGLE = 10   # ch 2
+    SFX_BLACKOUT = 11         # ch 2 (プチュン！電源断風下降SE)
 
     # BGMスロット開始番号（全8曲 × 2ch = スロット 20..35）
     BGM_SLOT_BASE = 20
@@ -165,6 +166,10 @@ class SoundManager:
             # 10 (ch2): 22:30閉店間際「蛍の光」風ジングル
             pyxel.sounds[self.SFX_CLOSING_JINGLE].set(
                 "g3c4c4e4 d4c4d4e4 c4e4g4a4", "t", "444444444445", "f", 18
+            )
+            # 11 (ch2): ブラックアウト（「プチュン！」電源断風の急降下音）
+            pyxel.sounds[self.SFX_BLACKOUT].set(
+                "c4a3f3c3g2c2", "s", "765421", "s", 4
             )
 
             # --- BGM (ch 0 / ch 1) ---
@@ -345,3 +350,8 @@ class SoundManager:
 
     def play_closing_jingle(self) -> None:
         self.play_sfx(self.SFX_CLOSING_JINGLE, ch=self.CH_SE_PRIORITY)
+
+    def play_blackout(self) -> None:
+        """ブラックアウト（プチュン）発動：BGMを即座に完全停止し、ch2で電源断SEを鳴らす."""
+        self.stop_bgm(clear_current=True)
+        self.play_sfx(self.SFX_BLACKOUT, ch=self.CH_SE_PRIORITY)
