@@ -1,0 +1,6 @@
+/__pycache__
+/.pytest_cache
+/tests
+save_data.json
+/build
+/dist

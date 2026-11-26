@@ -1,0 +1,144 @@
+{
+  "schedule_14days": [
+    {
+      "day": 1,
+      "weekday": "月",
+      "type": "normal",
+      "title": "通常営業",
+      "flyer": "今週も元気に10時オープン！まずはホールの空気を掴もう。",
+      "target_island": null,
+      "corner_bonus": 0.0,
+      "global_mod": 0.0
+    },
+    {
+      "day": 2,
+      "weekday": "火",
+      "type": "corner_boost",
+      "title": "角台注目デー",
+      "flyer": "通路の顔は伊達じゃない！各島の角台に要注目。",
+      "target_island": null,
+      "corner_bonus": 3.5,
+      "global_mod": -0.5
+    },
+    {
+      "day": 3,
+      "weekday": "水",
+      "type": "recovery",
+      "title": "平日まったり営業",
+      "flyer": "静かな平日。よく見ればお宝台が1〜2台隠れているかも？",
+      "target_island": null,
+      "corner_bonus": 0.0,
+      "global_mod": -1.5
+    },
+    {
+      "day": 4,
+      "weekday": "木",
+      "type": "island_boost",
+      "title": "ライト＆甘デジ強化",
+      "flyer": "遊びやすさ重視！B島・C島の調整に期待。",
+      "target_island": "island_B",
+      "corner_bonus": 0.0,
+      "global_mod": 0.0
+    },
+    {
+      "day": 5,
+      "weekday": "金",
+      "type": "normal",
+      "title": "週末前夜祭",
+      "flyer": "明日に向けてウォーミングアップ。仕事帰りの客も多め。",
+      "target_island": null,
+      "corner_bonus": 1.0,
+      "global_mod": 0.0
+    },
+    {
+      "day": 6,
+      "weekday": "土",
+      "type": "weekend",
+      "title": "週末にぎわい営業",
+      "flyer": "土日は大盛況！常連客の動きをよく観察しよう。",
+      "target_island": "island_C",
+      "corner_bonus": 1.5,
+      "global_mod": 0.5
+    },
+    {
+      "day": 7,
+      "weekday": "日",
+      "type": "special_7",
+      "title": "★7のつく日★",
+      "flyer": "看板イベント！A島（4円ミドル）を中心に大盤振る舞い！",
+      "target_island": "island_A",
+      "corner_bonus": 2.0,
+      "global_mod": 1.5
+    },
+    {
+      "day": 8,
+      "weekday": "月",
+      "type": "recovery",
+      "title": "イベント明け営業",
+      "flyer": "昨日の熱気が残る月曜。深追いは禁物、堅実に立ち回れ。",
+      "target_island": null,
+      "corner_bonus": 0.0,
+      "global_mod": -1.5
+    },
+    {
+      "day": 9,
+      "weekday": "火",
+      "type": "island_boost",
+      "title": "1円パチンコ感謝祭",
+      "flyer": "D島（1円）がいつもより甘め！情報収集にも最適。",
+      "target_island": "island_D",
+      "corner_bonus": 0.0,
+      "global_mod": 0.0
+    },
+    {
+      "day": 10,
+      "weekday": "水",
+      "type": "corner_boost",
+      "title": "角台強化デー",
+      "flyer": "再び角台が熱い！空いたら迷わずデータを確認しよう。",
+      "target_island": null,
+      "corner_bonus": 4.0,
+      "global_mod": -0.5
+    },
+    {
+      "day": 11,
+      "weekday": "木",
+      "type": "island_boost",
+      "title": "新台入替風・B島推し",
+      "flyer": "B島（4円ライトミドル）を徹底強化！一撃と安定の両立。",
+      "target_island": "island_B",
+      "corner_bonus": 1.0,
+      "global_mod": 0.5
+    },
+    {
+      "day": 12,
+      "weekday": "金",
+      "type": "recovery",
+      "title": "嵐の前の静けさ",
+      "flyer": "明後日の大一番に向けた調整日。無駄打ちに注意。",
+      "target_island": null,
+      "corner_bonus": 0.0,
+      "global_mod": -1.0
+    },
+    {
+      "day": 13,
+      "weekday": "土",
+      "type": "weekend",
+      "title": "週末スペシャル",
+      "flyer": "残り2日！ホール全体が盛り上がる土曜日。",
+      "target_island": "island_A",
+      "corner_bonus": 1.5,
+      "global_mod": 1.0
+    },
+    {
+      "day": 14,
+      "weekday": "日",
+      "type": "special_7",
+      "title": "★最終日・7の日★",
+      "flyer": "運命の最終日！A島・角台ともに最高クラスの調整！",
+      "target_island": "island_A",
+      "corner_bonus": 3.0,
+      "global_mod": 2.0
+    }
+  ]
+}

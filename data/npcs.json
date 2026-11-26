@@ -1,0 +1,164 @@
+{
+  "regulars": [
+    {
+      "id": "reg_oyaji",
+      "name": "赤シャツの常連オヤジ",
+      "archetype": "pro_observer",
+      "sprite_color": 8,
+      "preferred_islands": [
+        "island_A",
+        "island_B"
+      ],
+      "nail_sense": 0.92,
+      "budget_range": [
+        35000,
+        60000
+      ],
+      "frustration_limit": 85,
+      "satisfaction_limit": 90,
+      "talkativeness": 0.7,
+      "memo_lv1": "毎朝のように見かける赤シャツの男性。台をじっと眺めてから座る。",
+      "memo_lv2": "釘読みのガチ勢。彼が長く粘っている島や台は高確率で優秀台。用事で席を立ったら即確保のチャンス。"
+    },
+    {
+      "id": "reg_salaryman",
+      "name": "短気なリーマン",
+      "archetype": "impatient",
+      "sprite_color": 5,
+      "preferred_islands": [
+        "island_A",
+        "island_B"
+      ],
+      "nail_sense": 0.55,
+      "budget_range": [
+        20000,
+        35000
+      ],
+      "frustration_limit": 50,
+      "satisfaction_limit": 75,
+      "talkativeness": 0.95,
+      "memo_lv1": "スーツ姿の会社員。ハマると独り言が一気に増える。",
+      "memo_lv2": "見切りが極端に雑。よく回るお宝台でも2〜3万円ハマるとキレて捨てていく。ハイエナ最有力ターゲット。"
+    },
+    {
+      "id": "reg_obachan",
+      "name": "オカルトおばちゃん",
+      "archetype": "occult",
+      "sprite_color": 14,
+      "preferred_islands": [
+        "island_C",
+        "island_B"
+      ],
+      "nail_sense": 0.4,
+      "budget_range": [
+        15000,
+        25000
+      ],
+      "frustration_limit": 75,
+      "satisfaction_limit": 55,
+      "talkativeness": 0.85,
+      "memo_lv1": "お気に入りの台に座って楽しそうに打つ常連の女性。",
+      "memo_lv2": "連チャンして少し勝つと『もう十分』と満足して帰る。状態の良い優秀台を笑顔で空けてくれることがある。"
+    },
+    {
+      "id": "reg_youth",
+      "name": "スマホ見っぱなし若者",
+      "archetype": "bored_youth",
+      "sprite_color": 12,
+      "preferred_islands": [
+        "island_A",
+        "island_B",
+        "island_C"
+      ],
+      "nail_sense": 0.25,
+      "budget_range": [
+        10000,
+        25000
+      ],
+      "frustration_limit": 65,
+      "satisfaction_limit": 80,
+      "talkativeness": 0.65,
+      "memo_lv1": "スマホ片手に打っている若者。退屈そうな仕草が目立つ。",
+      "memo_lv2": "液晶を見ずにスマホばかりいじっている時は、たいてい『全く回らないハズレ台』に座っている目印になる。"
+    },
+    {
+      "id": "reg_sennin",
+      "name": "1パチ仙人",
+      "archetype": "info_broker",
+      "sprite_color": 11,
+      "preferred_islands": [
+        "island_D"
+      ],
+      "nail_sense": 0.8,
+      "budget_range": [
+        5000,
+        10000
+      ],
+      "frustration_limit": 90,
+      "satisfaction_limit": 85,
+      "talkativeness": 0.8,
+      "memo_lv1": "いつも1円パチンコ島でのんびり打っている白髪の老人。",
+      "memo_lv2": "ホールのクセを知り尽くす情報通。近づいて話を聞くと、その日の当たり島や角台の傾向をボソッと教えてくれる。"
+    },
+    {
+      "id": "reg_gal",
+      "name": "剛腕ギャル",
+      "archetype": "lucky_slang",
+      "sprite_color": 10,
+      "preferred_islands": [
+        "island_A",
+        "island_C"
+      ],
+      "nail_sense": 0.45,
+      "budget_range": [
+        20000,
+        40000
+      ],
+      "frustration_limit": 70,
+      "satisfaction_limit": 85,
+      "talkativeness": 0.9,
+      "memo_lv1": "派手なリアクションと独特の用語で盛り上がる常連客。",
+      "memo_lv2": "引きが強く別積みしがち。彼女が『今日この島ヤバい』と言う時は、実は釘も悪くないことが多い。"
+    }
+  ],
+  "mob_templates": [
+    {
+      "id": "mob_casual",
+      "name": "一般客",
+      "archetype": "casual",
+      "sprite_color": 6,
+      "preferred_islands": [
+        "island_A",
+        "island_B",
+        "island_C",
+        "island_D"
+      ],
+      "nail_sense": 0.3,
+      "budget_range": [
+        10000,
+        30000
+      ],
+      "frustration_limit": 70,
+      "satisfaction_limit": 75,
+      "talkativeness": 0.45
+    },
+    {
+      "id": "mob_1yen",
+      "name": "1パチ常連",
+      "archetype": "casual_1yen",
+      "sprite_color": 3,
+      "preferred_islands": [
+        "island_D",
+        "island_C"
+      ],
+      "nail_sense": 0.35,
+      "budget_range": [
+        3000,
+        8000
+      ],
+      "frustration_limit": 80,
+      "satisfaction_limit": 70,
+      "talkativeness": 0.5
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "tiers": [
+    {
+      "id": "feast",
+      "min_profit": 30000,
+      "name": "特上うなぎ＆焼肉",
+      "comment": "完全勝利！財布がパンパンで箸が止まらない。明日もこの調子だ！",
+      "icon_color": 10
+    },
+    {
+      "id": "good",
+      "min_profit": 10000,
+      "name": "回らない寿司ランチ（夜）",
+      "comment": "読みがドンピシャ。いい立ち回りができた日のビールは格別だ。",
+      "icon_color": 9
+    },
+    {
+      "id": "small_win",
+      "min_profit": 1,
+      "name": "特製チャーシュー麺",
+      "comment": "プラス収支でフィニッシュ。勝ちは勝ち、堅実に積み上げよう。",
+      "icon_color": 14
+    },
+    {
+      "id": "even_or_small_loss",
+      "min_profit": -10000,
+      "name": "コンビニ弁当",
+      "comment": "ちょっと負けたが致命傷は避けた。常連のクセも掴めてきたし次だ。",
+      "icon_color": 6
+    },
+    {
+      "id": "big_loss",
+      "min_profit": -9999999,
+      "name": "半額もやし炒め",
+      "comment": "財布が軽い…引き際の大切さを噛み締めながら、もやしを噛み締める。",
+      "icon_color": 13
+    }
+  ]
+}

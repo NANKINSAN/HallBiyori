@@ -1,0 +1,173 @@
+{
+  "channel_policy": {
+    "bgm_channels": [
+      0,
+      1
+    ],
+    "se_priority_channel": 2,
+    "se_common_channel": 3,
+    "note": "BGMはch0(メロディ)・ch1(ベース)のみ使用し、SE(ch2, ch3)と絶対に競合させない。"
+  },
+  "tracks": [
+    {
+      "id": "bgm_morning",
+      "name": "朝のチラシ・開店前",
+      "scene": "MORNING_FLYER",
+      "bpm": 115,
+      "speed": 20,
+      "loop": true,
+      "ch0_melody": {
+        "notes": "c3e3g3c4 b3g3e3r a2c3e3a3 g3e3c3r f2a2c3f3 e3c3g2r d3f3a3g3 g3r2r",
+        "tones": "t",
+        "volumes": "3",
+        "effects": "n"
+      },
+      "ch1_bass": {
+        "notes": "c2r g1r c2r g1r a1r e1r a1r e1r f1r c1r g1r d1r g1r g1r g1r2",
+        "tones": "t",
+        "volumes": "2",
+        "effects": "n"
+      }
+    },
+    {
+      "id": "bgm_hall",
+      "name": "ホール探索（通常）",
+      "scene": "HALL_EXPLORE_NORMAL",
+      "bpm": 110,
+      "speed": 22,
+      "loop": true,
+      "ch0_melody": {
+        "notes": "e3r g3a3 c4r b3a3 g3r e3d3 c3r2 r d3r f3a3 g3r f3e3 d3r g3r c3r2 r",
+        "tones": "t",
+        "volumes": "3",
+        "effects": "f"
+      },
+      "ch1_bass": {
+        "notes": "c2r c2r g1r g1r a1r a1r e1r e1r f1r f1r c2r c2r g1r g1r c2r r2",
+        "tones": "t",
+        "volumes": "2",
+        "effects": "n"
+      }
+    },
+    {
+      "id": "bgm_hall_event",
+      "name": "ホール探索（イベント日・軍艦マーチ風）",
+      "scene": "HALL_EXPLORE_EVENT",
+      "bpm": 132,
+      "speed": 16,
+      "loop": true,
+      "ch0_melody": {
+        "notes": "c3r c3c3 e3r g3r c4r g3e3 c3r r2 d3r d3d3 f3r a3r g3r f3d3 g3r r2",
+        "tones": "s",
+        "volumes": "3",
+        "effects": "n"
+      },
+      "ch1_bass": {
+        "notes": "c2g1 c2g1 c2g1 c2g1 c2g1 c2g1 c2g1 c2r d2a1 d2a1 g1d1 g1d1 g1d1 g1d1 g1r2",
+        "tones": "t",
+        "volumes": "3",
+        "effects": "n"
+      }
+    },
+    {
+      "id": "bgm_play_normal",
+      "name": "遊技中（通常・控えめリズム）",
+      "scene": "PLAY_MACHINE_NORMAL",
+      "bpm": 118,
+      "speed": 20,
+      "loop": true,
+      "ch0_melody": {
+        "notes": "c3r r e3 g3r r e3 a2r r c3 g2r r2 f2r r a2 e2r r g2 d2r g2r c3r r2",
+        "tones": "t",
+        "volumes": "2",
+        "effects": "f"
+      },
+      "ch1_bass": {
+        "notes": "c2r g1r c2r g1r a1r e1r g1r d1r f1r c1r e1r b1r d1r g1r c2r r2",
+        "tones": "t",
+        "volumes": "2",
+        "effects": "n"
+      }
+    },
+    {
+      "id": "bgm_play_rush",
+      "name": "大当たり＆RUSH中（ハイテンション）",
+      "scene": "PLAY_MACHINE_RUSH",
+      "bpm": 155,
+      "speed": 12,
+      "loop": true,
+      "ch0_melody": {
+        "notes": "c4c4 g3a3 c4e4 g4r f4e4 d4c4 d4r g3r a3a3 c4d4 e4g4 a4r g4f4 e4d4 c4r r2",
+        "tones": "s",
+        "volumes": "4",
+        "effects": "n"
+      },
+      "ch1_bass": {
+        "notes": "c2c3 g1g2 c2c3 g1g2 f1f2 c2c3 g1g2 g1g2 a1a2 e1e2 f1f2 c2c3 g1g2 g1g2 c2c3 r2",
+        "tones": "p",
+        "volumes": "3",
+        "effects": "n"
+      }
+    },
+    {
+      "id": "bgm_exchange",
+      "name": "店裏の換金所（路地裏ジャズ風）",
+      "scene": "EXCHANGE_COUNTER",
+      "bpm": 95,
+      "speed": 24,
+      "loop": true,
+      "ch0_melody": {
+        "notes": "e3r g3r a3#a3 a3g3 e3r d3r c3r r2 d3r f3r g3#g3 g3f3 d3r r2 c3r r2",
+        "tones": "t",
+        "volumes": "3",
+        "effects": "v"
+      },
+      "ch1_bass": {
+        "notes": "a1r e1r a1r e1r d1r a1r d1r a1r g1r d1r g1r d1r c1r g1r c2r r2",
+        "tones": "t",
+        "volumes": "2",
+        "effects": "n"
+      }
+    },
+    {
+      "id": "bgm_result_win",
+      "name": "勝利の晩飯",
+      "scene": "DAY_RESULT_WIN",
+      "bpm": 120,
+      "speed": 18,
+      "loop": true,
+      "ch0_melody": {
+        "notes": "c3e3 g3c4 e4d4 c4g3 a3c4 f4e4 d4r g3r c4g3 e3g3 a3f3 d3g3 c4r r2 r4",
+        "tones": "s",
+        "volumes": "3",
+        "effects": "n"
+      },
+      "ch1_bass": {
+        "notes": "c2r g1r c2r e1r f1r a1r g1r d1r c2r e1r f1r g1r c2r g1r c2r r2",
+        "tones": "t",
+        "volumes": "2",
+        "effects": "n"
+      }
+    },
+    {
+      "id": "bgm_result_lose",
+      "name": "反省のもやし（哀愁コミカル）",
+      "scene": "DAY_RESULT_LOSE",
+      "bpm": 88,
+      "speed": 26,
+      "loop": true,
+      "ch0_melody": {
+        "notes": "a2r c3r e3r d3c3 b2r g2r a2r r2 f2r a2r c3r b2a2 e2r g2r a2r r2",
+        "tones": "t",
+        "volumes": "3",
+        "effects": "v"
+      },
+      "ch1_bass": {
+        "notes": "a1r e1r a1r e1r g1r d1r a1r e1r f1r c1r f1r c1r e1r b0r a1r r2",
+        "tones": "t",
+        "volumes": "2",
+        "effects": "n"
+      }
+    }
+  ]
+}

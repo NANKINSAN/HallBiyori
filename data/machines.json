@@ -1,0 +1,255 @@
+{
+  "specs": {
+    "middle_4yen": {
+      "name": "CR烈火の龍",
+      "short_name": "烈火ミドル",
+      "rate": 4,
+      "exchange_rate": 4.0,
+      "jackpot_prob": 319.6,
+      "rush_entry_rate": 0.6,
+      "rush_continue_rate": 0.81,
+      "avg_payout": 1500,
+      "base_rotation_min": 12.0,
+      "base_rotation_max": 21.0,
+      "color": 8
+    },
+    "light_4yen": {
+      "name": "P電光ガールズ",
+      "short_name": "電光ライト",
+      "rate": 4,
+      "exchange_rate": 4.0,
+      "jackpot_prob": 199.8,
+      "rush_entry_rate": 0.65,
+      "rush_continue_rate": 0.75,
+      "avg_payout": 1000,
+      "base_rotation_min": 13.0,
+      "base_rotation_max": 22.0,
+      "color": 10
+    },
+    "ama_4yen": {
+      "name": "PA海辺のネコ甘",
+      "short_name": "海辺甘デジ",
+      "rate": 4,
+      "exchange_rate": 4.0,
+      "jackpot_prob": 99.9,
+      "rush_entry_rate": 0.5,
+      "rush_continue_rate": 0.7,
+      "avg_payout": 500,
+      "base_rotation_min": 14.0,
+      "base_rotation_max": 23.0,
+      "color": 12
+    },
+    "light_1yen": {
+      "name": "P電光ガールズ(1円)",
+      "short_name": "1円ライト",
+      "rate": 1,
+      "exchange_rate": 1.0,
+      "jackpot_prob": 199.8,
+      "rush_entry_rate": 0.65,
+      "rush_continue_rate": 0.75,
+      "avg_payout": 1000,
+      "base_rotation_min": 13.0,
+      "base_rotation_max": 21.0,
+      "color": 11
+    },
+    "ama_1yen": {
+      "name": "PA海辺のネコ(1円)",
+      "short_name": "1円甘デジ",
+      "rate": 1,
+      "exchange_rate": 1.0,
+      "jackpot_prob": 99.9,
+      "rush_entry_rate": 0.5,
+      "rush_continue_rate": 0.7,
+      "avg_payout": 500,
+      "base_rotation_min": 14.0,
+      "base_rotation_max": 22.0,
+      "color": 3
+    }
+  },
+  "islands": [
+    {
+      "id": "island_A",
+      "name": "A島：4円ミドル",
+      "rate": 4,
+      "origin_x": 36,
+      "origin_y": 52,
+      "seat_side": "bottom",
+      "machines": [
+        {
+          "id": "A01",
+          "number": 101,
+          "spec_id": "middle_4yen",
+          "is_corner": true
+        },
+        {
+          "id": "A02",
+          "number": 102,
+          "spec_id": "middle_4yen",
+          "is_corner": false
+        },
+        {
+          "id": "A03",
+          "number": 103,
+          "spec_id": "middle_4yen",
+          "is_corner": false
+        },
+        {
+          "id": "A04",
+          "number": 104,
+          "spec_id": "middle_4yen",
+          "is_corner": false
+        },
+        {
+          "id": "A05",
+          "number": 105,
+          "spec_id": "middle_4yen",
+          "is_corner": false
+        },
+        {
+          "id": "A06",
+          "number": 106,
+          "spec_id": "middle_4yen",
+          "is_corner": true
+        }
+      ]
+    },
+    {
+      "id": "island_B",
+      "name": "B島：4円ライト",
+      "rate": 4,
+      "origin_x": 252,
+      "origin_y": 52,
+      "seat_side": "bottom",
+      "machines": [
+        {
+          "id": "B01",
+          "number": 201,
+          "spec_id": "light_4yen",
+          "is_corner": true
+        },
+        {
+          "id": "B02",
+          "number": 202,
+          "spec_id": "light_4yen",
+          "is_corner": false
+        },
+        {
+          "id": "B03",
+          "number": 203,
+          "spec_id": "light_4yen",
+          "is_corner": false
+        },
+        {
+          "id": "B04",
+          "number": 204,
+          "spec_id": "light_4yen",
+          "is_corner": false
+        },
+        {
+          "id": "B05",
+          "number": 205,
+          "spec_id": "light_4yen",
+          "is_corner": false
+        },
+        {
+          "id": "B06",
+          "number": 206,
+          "spec_id": "light_4yen",
+          "is_corner": true
+        }
+      ]
+    },
+    {
+      "id": "island_C",
+      "name": "C島：4円甘デジ",
+      "rate": 4,
+      "origin_x": 36,
+      "origin_y": 152,
+      "seat_side": "bottom",
+      "machines": [
+        {
+          "id": "C01",
+          "number": 301,
+          "spec_id": "ama_4yen",
+          "is_corner": true
+        },
+        {
+          "id": "C02",
+          "number": 302,
+          "spec_id": "ama_4yen",
+          "is_corner": false
+        },
+        {
+          "id": "C03",
+          "number": 303,
+          "spec_id": "ama_4yen",
+          "is_corner": false
+        },
+        {
+          "id": "C04",
+          "number": 304,
+          "spec_id": "ama_4yen",
+          "is_corner": false
+        },
+        {
+          "id": "C05",
+          "number": 305,
+          "spec_id": "ama_4yen",
+          "is_corner": false
+        },
+        {
+          "id": "C06",
+          "number": 306,
+          "spec_id": "ama_4yen",
+          "is_corner": true
+        }
+      ]
+    },
+    {
+      "id": "island_D",
+      "name": "D島：1円パチンコ",
+      "rate": 1,
+      "origin_x": 252,
+      "origin_y": 152,
+      "seat_side": "bottom",
+      "machines": [
+        {
+          "id": "D01",
+          "number": 401,
+          "spec_id": "light_1yen",
+          "is_corner": true
+        },
+        {
+          "id": "D02",
+          "number": 402,
+          "spec_id": "light_1yen",
+          "is_corner": false
+        },
+        {
+          "id": "D03",
+          "number": 403,
+          "spec_id": "light_1yen",
+          "is_corner": false
+        },
+        {
+          "id": "D04",
+          "number": 404,
+          "spec_id": "ama_1yen",
+          "is_corner": false
+        },
+        {
+          "id": "D05",
+          "number": 405,
+          "spec_id": "ama_1yen",
+          "is_corner": false
+        },
+        {
+          "id": "D06",
+          "number": 406,
+          "spec_id": "ama_1yen",
+          "is_corner": true
+        }
+      ]
+    }
+  ]
+}
